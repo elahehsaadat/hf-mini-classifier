@@ -1,0 +1,17 @@
+text,label
+temp,temperature
+temperature,temperature
+temperature (c),temperature
+tmp,temperature
+hr,heart_rate
+heart rate,heart_rate
+pulse,heart_rate
+bpm,heart_rate
+date collected,collection_date
+collection date,collection_date
+sample date,collection_date
+collection_time,collection_date
+patient id,subject_id
+subject id,subject_id
+participant id,subject_id
+record id,subject_id

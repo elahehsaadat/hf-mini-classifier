@@ -1,0 +1,5 @@
+text,label
+temp (c),temperature
+heart-rate,heart_rate
+date of collection,collection_date
+patient identifier,subject_id

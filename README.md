@@ -1,188 +1,54 @@
-# Mini Transformer Classifier (DistilBERT)
+# Semantic Metadata Classification with DistilBERT
 
-This project demonstrates a simple example of fine-tuning a Transformer model using the Hugging Face Transformers library.
+A small proof of concept for normalizing heterogeneous metadata field names into canonical schema labels using a fine-tuned transformer.
 
-The model learns to normalize messy metadata field names into canonical schema labels.
+## Problem
 
-### Example
+Scientific and other data sources often describe the same concept using different field names. This project explores supervised text classification as one approach to semantic metadata normalization.
 
-| Input          | Prediction      |
-| -------------- | --------------- |
-| temp           | temperature     |
-| HR             | heart_rate      |
-| patient id     | subject_id      |
+| Input example | Target label |
+| --- | --- |
+| temp | temperature |
+| HR | heart_rate |
+| patient id | subject_id |
 | date collected | collection_date |
 
----
+## Implementation
 
-# Project Structure
+- Pretrained model: `distilbert-base-uncased`.
+- Four metadata classes.
+- Training set: 16 labeled examples.
+- Validation set: 4 labeled examples.
+- Three training epochs; dynamic padding and a classification head.
+- Inference returns the predicted label and softmax score.
 
-```
-hf-mini-classifier/
+## Getting started
 
-├── data/
-│   ├── train.csv
-│   └── val.csv
-│
-├── models/
-│   └── mini-distilbert/
-│
-├── train.py
-├── predict.py
-├── requirements.txt
-└── README.md
-```
-
----
-
-# Concepts Demonstrated
-
-This project demonstrates core Transformer and LLM concepts.
-
-## Transformer Model
-
-We use:
-
-```
-distilbert-base-uncased
-```
-
-DistilBERT is a lightweight Transformer model trained on large text corpora.
-
----
-
-## Fine-tuning
-
-Instead of training a model from scratch, we fine-tune a pretrained model on a small labeled dataset.
-
-The classifier learns mappings like:
-
-```
-temp → temperature
-pulse → heart_rate
-patient id → subject_id
-```
-
----
-
-## Tokenization
-
-Text is converted into tokens and numerical IDs before being processed by the model.
-
-Example:
-
-```
-"heart rate"
-```
-
-becomes:
-
-```
-["heart", "rate"]
-```
-
-then:
-
-```
-[2739, 3449]
-```
-
----
-
-## Dataset
-
-Training data format:
-
-```
-text,label
-temp,temperature
-HR,heart_rate
-patient id,subject_id
-date collected,collection_date
-```
-
----
-
-# Installation
-
-Create a virtual environment:
-
-```
-python -m venv .venv
+```bash
+git clone https://github.com/elahehsaadat/hf-mini-classifier.git
+cd hf-mini-classifier
+python3 -m venv .venv
 source .venv/bin/activate
-```
-
-Install dependencies:
-
-```
-pip install -r requirements.txt
-```
-
----
-
-# Training
-
-Run:
-
-```
+python -m pip install -r requirements.txt
 python train.py
-```
-
-This fine-tunes DistilBERT and saves the model to:
-
-```
-models/mini-distilbert/
-```
-
----
-
-# Prediction
-
-Run:
-
-```
 python predict.py
 ```
 
-Example output:
+Training downloads the pretrained model and saves the fine-tuned model and tokenizer in `models/mini-distilbert/`. The prediction script demonstrates inference on example field names.
 
-```
-'Temp (C)' → temperature (confidence=0.85)
-'HR' → heart_rate (confidence=0.92)
-'date of collection' → collection_date (confidence=0.88)
-```
+## Repository layout
 
----
+- `data/train.csv` and `data/val.csv`: labeled metadata examples.
+- `train.py`: tokenization, label encoding, training and model export.
+- `predict.py`: model loading and inference.
+- `requirements.txt`: Python dependencies.
 
-# Why This Project Exists
+## Evaluation and limitations
 
-This project is a minimal working example of:
+The training code defines an accuracy metric, but this repository does not report a measured validation score. The tiny dataset is intended for demonstration, not reliable estimation of generalization performance. Softmax scores should not be interpreted as calibrated probabilities of correctness. This is not a production or clinical classification system.
 
-* Hugging Face Transformers
-* Fine-tuning a Transformer model
-* Text classification
-* Metadata normalization
+Possible extensions include a larger independent evaluation set, a string-matching baseline, macro-F1 and per-class metrics, and tests for unfamiliar field names.
 
-It is intended as a simple demonstration of practical Transformer usage.
-
----
-
-# Model
-
-Base model:
-
-```
-distilbert-base-uncased
-```
-
-Architecture:
-
-```
-DistilBERT + classification head
-```
-
----
-
-# Author
+## Author
 
 Elaheh Saadat
